@@ -1,7 +1,7 @@
 // Bump on every change to anything this worker serves. The browser compares
 // this file byte for byte, so a version left alone is an update nobody is
 // ever prompted about. See update-bar-spec.md.
-const CACHE = "helloqueue-v47";
+const CACHE = "helloqueue-v48";
 
 const ASSETS = [
   "/",
@@ -87,8 +87,12 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetched = fetch(event.request).then((response) => {
-        const responseCopy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(event.request, responseCopy));
+        // Error pages are never saved, or an outage would show again on the
+        // next visit. Opaque ones (fonts from another site) hide their status.
+        if (response.ok || response.type === "opaque") {
+          const responseCopy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(event.request, responseCopy));
+        }
         return response;
       }).catch(() => cached);
 
