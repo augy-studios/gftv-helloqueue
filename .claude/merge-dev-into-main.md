@@ -38,6 +38,7 @@ Each job's commit message lists what changed and how it was reviewed. The full b
 ## Tests
 
 ```bash
+cd main-site
 npm install
 npm run lint        # ESLint: the readability rules
 npm test            # API handlers against a fake Supabase
@@ -48,7 +49,7 @@ They need no `.env`, network or real database.
 
 ## Before merging
 
-- **Webhook or polling bot?** Telegram sends updates to one or the other, never both. Check with the Bot API's `getWebhookInfo`: an empty `url` means the VPS polling bot is live. The webhook (`api/telegram/webhook.js`) handles fewer commands and no buttons; the VPS bot in `bot/` handles everything.
+- **Webhook or polling bot?** Telegram sends updates to one or the other, never both. Check with the Bot API's `getWebhookInfo`: an empty `url` means the VPS polling bot is live. The webhook (`main-site/api/telegram/webhook.js`) handles fewer commands and no buttons; the VPS bot in `bot/` handles everything.
 - **If the webhook is live:** Augy sets `TELEGRAM_WEBHOOK_SECRET` in Vercel (1-256 characters of A-Z, a-z, 0-9, `_`, `-`) and re-registers the webhook with the same value as `secret_token` (README, Deployment §2; BotFather can't set it). Until both are done, the webhook answers 403 to every update.
 - **`TELEGRAM_BOT_USERNAME`:** confirm it's set in Vercel; the attendee page's "Open Telegram Bot" link uses it.
 - **Database check:** in Supabase, confirm `gftvqueue_attendee_login_codes.session_token` accepts NULL. The one-time sign-in token relies on it; if it doesn't, no attendee can sign in.

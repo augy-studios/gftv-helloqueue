@@ -4,9 +4,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { REPO_ROOT } = require('./hooks.cjs');
+const { SITE_ROOT } = require('./hooks.cjs');
 
-const API_ROOT = path.join(REPO_ROOT, 'api');
+const API_ROOT = path.join(SITE_ROOT, 'api');
 
 // A fake Vercel request. Header names are lower case, as in Node.
 function createRequest({ method = 'GET', query = {}, body = undefined, headers = {}, token = null } = {}) {
@@ -69,7 +69,7 @@ function createResponse() {
 // in both runners: Node loads the ES module through require(esm), and
 // Playwright compiles it to CommonJS first.
 async function loadHandler(relativeFile) {
-    const loaded = require(path.join(REPO_ROOT, relativeFile));
+    const loaded = require(path.join(SITE_ROOT, relativeFile));
     return loaded.default;
 }
 
@@ -100,7 +100,7 @@ function listApiRouteFiles() {
             if (entry.isDirectory()) {
                 walk(full);
             } else if (entry.name.endsWith('.js')) {
-                files.push(path.relative(REPO_ROOT, full).split(path.sep).join('/'));
+                files.push(path.relative(SITE_ROOT, full).split(path.sep).join('/'));
             }
         }
     }
@@ -163,7 +163,7 @@ function resolveApiRoute(pathname) {
 
 function routeResult(fullPath, params) {
     return {
-        file: path.relative(REPO_ROOT, fullPath).split(path.sep).join('/'),
+        file: path.relative(SITE_ROOT, fullPath).split(path.sep).join('/'),
         params,
     };
 }

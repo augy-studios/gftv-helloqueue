@@ -25,64 +25,68 @@
 
 ```
 helloqueue/
-├── .env.example                        # Environment variable reference
-├── package.json                        # Vercel project dependencies
-├── vercel.json                         # Routing + CORS headers
 ├── schema.sql                          # Supabase DB schema (run this first)
-│
-├── api/                                # Vercel serverless functions
-│   ├── _auth.js                        # requireAuth(), requireQueueAccess(), readBearerToken(), handleCors(), randomCode()
-│   ├── _supabase.js                    # Shared Supabase client (service key)
-│   ├── _telegram.js                    # sendTelegramMessage() HTTP helper
-│   │
-│   ├── auth/
-│   │   ├── attendee-login.js           # POST - new attendee sign-in code / GET - poll it: hands out the session token once, later polls get 410
-│   │   ├── login.js                    # POST - username + password login
-│   │   ├── logout.js                   # POST - delete session token
-│   │   ├── me.js                       # GET  - the caller's Telegram link status
-│   │   └── register.js                 # POST - create account (pending approval)
-│   │
-│   ├── admin/
-│   │   └── users.js                    # GET/PUT - list, approve, toggle roles (admin only)
-│   │
-│   ├── user/
-│   │   └── telegram-link.js            # GET (generate OTP) / DELETE (unlink Telegram)
-│   │
-│   ├── events/
-│   │   ├── index.js                    # GET list / POST create (admin only)
-│   │   ├── [eventId].js                # GET / PUT / DELETE single event
-│   │   └── [eventId]/
-│   │       └── editors.js              # GET (superadmin or the event's editors) / POST / DELETE (admin only)
-│   │
-│   ├── queues/
-│   │   ├── index.js                    # GET list (?event_id=), GET ?mine=1 (my queues) / POST create (event editor+)
-│   │   ├── [queueId].js                # GET (grouped entries, completedCount and the last 5 finished) / PUT / DELETE
-│   │   └── [queueId]/
-│   │       ├── join.js                 # POST - attendee joins queue
-│   │       ├── leave.js                # POST - attendee leaves queue
-│   │       ├── operate.js              # POST - call_next, call_batch, mark_missed, mark_complete, mark_entered, rejoin
-│   │       ├── scan.js                 # POST - validate one-time QR entry token
-│   │       ├── status.js               # GET  - own queue status + QR data URL if serving
-│   │       ├── notify-prefs.js         # PUT  - toggle notify_serving / notify_next
-│   │       └── permissions.js          # GET / POST / DELETE queue-level operator perms
-│   │
-│   └── display/
-│       └── [eventCode]/
-│           └── [queueCode].js          # GET - public polling endpoint (no auth, 5s interval)
+├── sql/                                # SQL to run by hand in Supabase
+├── docs/                               # liquid-glass-spec.md, how the liquid glass works
 │
 ├── bot/                                # Telegram bot - runs on Debian 13 VPS
 │   ├── index.js                        # Full bot: /start /link /unlink /joinqueue /status /leavequeue /notify
 │   └── package.json
 │
-├── index.html                          # Landing page
-├── login.html                          # Login (username + password)
-├── register.html                       # Register (pending approval flow)
-├── dashboard.html                      # Operator dashboard (SPA with sidebar nav)
-├── attendee.html                       # Attendee queue page - join, status, animated QR
-├── display.html                        # TV display screen - polls every 5s, no auth
-├── manifest.json                       # PWA manifest
-├── style.css                           # Full stylesheet - Light + HelloTheme, glassmorphism
-└── script.js                           # Shared: Icons SVG, theme, toast, auth, api(), topbar
+└── main-site/                          # The website: Vercel's Root Directory
+    ├── .env.example                        # Environment variable reference
+    ├── package.json                        # Vercel project dependencies
+    ├── vercel.json                         # Routing + CORS headers
+    │
+    ├── api/                                # Vercel serverless functions
+    │   ├── _auth.js                        # requireAuth(), requireQueueAccess(), readBearerToken(), handleCors(), randomCode()
+    │   ├── _supabase.js                    # Shared Supabase client (service key)
+    │   ├── _telegram.js                    # sendTelegramMessage() HTTP helper
+    │   │
+    │   ├── auth/
+    │   │   ├── attendee-login.js           # POST - new attendee sign-in code / GET - poll it: hands out the session token once, later polls get 410
+    │   │   ├── login.js                    # POST - username + password login
+    │   │   ├── logout.js                   # POST - delete session token
+    │   │   ├── me.js                       # GET  - the caller's Telegram link status
+    │   │   └── register.js                 # POST - create account (pending approval)
+    │   │
+    │   ├── admin/
+    │   │   └── users.js                    # GET/PUT - list, approve, toggle roles (admin only)
+    │   │
+    │   ├── user/
+    │   │   └── telegram-link.js            # GET (generate OTP) / DELETE (unlink Telegram)
+    │   │
+    │   ├── events/
+    │   │   ├── index.js                    # GET list / POST create (admin only)
+    │   │   ├── [eventId].js                # GET / PUT / DELETE single event
+    │   │   └── [eventId]/
+    │   │       └── editors.js              # GET (superadmin or the event's editors) / POST / DELETE (admin only)
+    │   │
+    │   ├── queues/
+    │   │   ├── index.js                    # GET list (?event_id=), GET ?mine=1 (my queues) / POST create (event editor+)
+    │   │   ├── [queueId].js                # GET (grouped entries, completedCount and the last 5 finished) / PUT / DELETE
+    │   │   └── [queueId]/
+    │   │       ├── join.js                 # POST - attendee joins queue
+    │   │       ├── leave.js                # POST - attendee leaves queue
+    │   │       ├── operate.js              # POST - call_next, call_batch, mark_missed, mark_complete, mark_entered, rejoin
+    │   │       ├── scan.js                 # POST - validate one-time QR entry token
+    │   │       ├── status.js               # GET  - own queue status + QR data URL if serving
+    │   │       ├── notify-prefs.js         # PUT  - toggle notify_serving / notify_next
+    │   │       └── permissions.js          # GET / POST / DELETE queue-level operator perms
+    │   │
+    │   └── display/
+    │       └── [eventCode]/
+    │           └── [queueCode].js          # GET - public polling endpoint (no auth, 5s interval)
+    │
+    ├── index.html                          # Landing page
+    ├── login.html                          # Login (username + password)
+    ├── register.html                       # Register (pending approval flow)
+    ├── dashboard.html                      # Operator dashboard (SPA with sidebar nav)
+    ├── attendee.html                       # Attendee queue page - join, status, animated QR
+    ├── display.html                        # TV display screen - polls every 5s, no auth
+    ├── manifest.json                       # PWA manifest
+    ├── style.css                           # Full stylesheet - Light + HelloTheme, glassmorphism
+    └── script.js                           # Shared: Icons SVG, theme, toast, auth, api(), topbar
 ```
 
 ---
@@ -176,6 +180,7 @@ rejects every request.
 Needs Node 22.15 or later. Nothing reaches Supabase or Telegram, and no `.env` is read.
 
 ```bash
+cd main-site
 npm install
 npm test            # each API handler against an in-memory fake Supabase (tests/support/fixtures.cjs)
 npm run test:e2e    # Playwright: the pages served with vercel.json's rewrites, each /api call running the real handler
@@ -185,13 +190,14 @@ npm run test:e2e    # Playwright: the pages served with vercel.json's rewrites, 
 - `npm run test:e2e` uses port 4391; set `HELLOQUEUE_TEST_PORT` to change it, for example when two
   Playwright runs happen at once.
 - The bot's button handler is tested by loading `bot/index.js` with a fake TelegramBot
-  (`tests/support/fake-telegram-bot.cjs`).
+  (`main-site/tests/support/fake-telegram-bot.cjs`).
 - A test named after a gap (H1, H2, M1 and so on) either records the gap or, once it's fixed,
   proves the fix. Tests labelled "open:" record known behaviour that no job has fixed yet.
 - Page safety: `tests/e2e/xss.spec.js` proves data shows as text (H3), and
   `tests/e2e/analytics.spec.js` that staff and sign-in pages load no analytics (F1).
-- `tests/`, `playwright.config.js`, `.eslintrc.json`, `schema.sql` and `sql/` are listed in `.vercelignore`, so Vercel
-  doesn't publish them.
+- `tests/` and `playwright.config.js` are listed in `main-site/.vercelignore`, so Vercel doesn't
+  publish them. Everything outside `main-site/` isn't part of the site at all.
+- `npm run lint` checks the site and `bot/`.
 
 ## Deployment
 
@@ -205,6 +211,7 @@ anon. To undo, the script's header gives the `disable row level security` statem
 ```bash
 git init && git add . && git push origin main
 # Connect repo in Vercel dashboard
+# Set Root Directory to main-site
 # Add env vars: SUPABASE_URL, SUPABASE_SERVICE_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, TELEGRAM_BOT_USERNAME
 # Set custom domain: queue.gftv.asia
 ```
@@ -239,7 +246,7 @@ node index.js
 ```
 
 ### 4. PWA Icons
-Add `icon-192.png` and `icon-512.png` to the root directory (any square images - 192×192 and 512×512 px).
+Add `icon-192.png` and `icon-512.png` to `main-site/` (any square images - 192×192 and 512×512 px).
 
 ---
 

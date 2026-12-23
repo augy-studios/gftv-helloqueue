@@ -8,7 +8,7 @@
         "glass-blobs.js",
         "glass-page.js",
         "tests/",
-        "tests/support/fixtures.cjs",
+        "main-site/tests/support/fixtures.cjs",
         "test-results/",
         "playwright-report/"
     ],
@@ -34,7 +34,7 @@
     },
     "overrides": [
         {
-            "files": ["script.js", "glass.js", "views/**/*.js", "official-bar.js", "sw-register.js"],
+            "files": ["script.js", "glass.js", "main-site/views/**/*.js", "official-bar.js", "sw-register.js"],
             "env": { "browser": true, "es2022": true },
             "parserOptions": { "sourceType": "module" }
         },
@@ -44,7 +44,7 @@
             "parserOptions": { "sourceType": "script" }
         },
         {
-            "files": ["api/**/*.js", "bot/**/*.js"],
+            "files": ["main-site/api/**/*.js", "bot/**/*.js"],
             "env": { "node": true, "es2022": true },
             "parserOptions": { "sourceType": "module" }
         },

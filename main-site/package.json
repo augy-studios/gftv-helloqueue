@@ -6,7 +6,7 @@
     "scripts": {
         "test": "node --require ./tests/support/setup.cjs --test \"tests/api/**/*.test.mjs\"",
         "test:e2e": "playwright test",
-        "lint": "eslint ."
+        "lint": "eslint . ../bot"
     },
     "dependencies": {
         "@supabase/supabase-js": "^2.39.3",

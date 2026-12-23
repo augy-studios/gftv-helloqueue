@@ -17,9 +17,10 @@ const { registerHooks } = require('node:module');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const SITE_ROOT = path.resolve(__dirname, '..', '..');
+const REPO_ROOT = path.resolve(SITE_ROOT, '..');
 const FAKE_SUPABASE_URL = pathToFileURL(path.join(__dirname, 'fake-supabase.cjs')).href;
-const API_DIRECTORY_URL = pathToFileURL(path.join(REPO_ROOT, 'api')).href + '/';
+const API_DIRECTORY_URL = pathToFileURL(path.join(SITE_ROOT, 'api')).href + '/';
 
 const HOOKS_KEY = Symbol.for('helloqueue.tests.hooksInstalled');
 
@@ -46,4 +47,4 @@ function installHooks({ loadApiAsModules = false } = {}) {
     });
 }
 
-module.exports = { REPO_ROOT, installHooks };
+module.exports = { REPO_ROOT, SITE_ROOT, installHooks };
