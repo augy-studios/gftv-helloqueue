@@ -5,6 +5,7 @@
     },
     "ignorePatterns": [
         "node_modules/",
+        "glass-page.js",
         "tests/",
         "tests/support/fixtures.cjs",
         "test-results/",
@@ -32,7 +33,7 @@
     },
     "overrides": [
         {
-            "files": ["script.js", "views/**/*.js", "official-bar.js", "sw-register.js"],
+            "files": ["script.js", "glass.js", "views/**/*.js", "official-bar.js", "sw-register.js"],
             "env": { "browser": true, "es2022": true },
             "parserOptions": { "sourceType": "module" }
         },

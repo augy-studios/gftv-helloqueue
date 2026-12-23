@@ -349,18 +349,14 @@ textarea {
 
 /* ── Glass card ──────────────────────────────────────────────────────────────── */
 .glass-card {
-  background: var(--surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--card-shadow);
 }
 
 .glass-sm {
   background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
@@ -1754,4 +1750,30 @@ textarea:focus {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* ── Liquid glass, per docs/liquid-glass-spec.md ─────────────────────────────── */
+:root[data-mode] { --brand-ink: var(--brand-text); }
+
+/* The theme window grew a Graphics row, so it scrolls on a short screen. */
+#theme-modal .modal { max-height: calc(100dvh - 40px); overflow-y: auto; }
+
+/* A toast says what kind it is with its left edge. */
+.liquid-glass .toast.success[data-lens] { border-left-color: var(--ok) !important; }
+.liquid-glass .toast.error[data-lens] { border-left-color: var(--danger) !important; }
+.liquid-glass .toast.info[data-lens] { border-left-color: var(--status-waiting) !important; }
+
+/* Dimming only. A blur or a fade here would blind the dialog's own glass. */
+.liquid-glass .modal-overlay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background-color: transparent;
+  opacity: 1;
+  visibility: hidden;
+  transition: background-color 0.2s, visibility 0s 0.2s;
+}
+.liquid-glass .modal-overlay.open {
+  background-color: var(--scrim);
+  visibility: visible;
+  transition: background-color 0.2s, visibility 0s;
 }

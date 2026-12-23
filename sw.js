@@ -1,7 +1,7 @@
 // Bump on every change to anything this worker serves. The browser compares
 // this file byte for byte, so a version left alone is an update nobody is
 // ever prompted about. See update-bar-spec.md.
-const CACHE = "helloqueue-v44";
+const CACHE = "helloqueue-v45";
 
 const ASSETS = [
   "/",
@@ -13,7 +13,10 @@ const ASSETS = [
   "/display.html",
   "/404.html",
   "/404.css",
+  "/liquid-glass.css",
   "/style.css",
+  "/glass.js",
+  "/glass-page.js",
   "/script.js",
   "/official-bar.js",
   "/sw-register.js",
