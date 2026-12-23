@@ -5,6 +5,7 @@
     },
     "ignorePatterns": [
         "node_modules/",
+        "glass-blobs.js",
         "glass-page.js",
         "tests/",
         "tests/support/fixtures.cjs",

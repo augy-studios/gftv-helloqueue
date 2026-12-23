@@ -272,7 +272,7 @@ Operator scans QR (or enters token manually)
 The top bar, the toasts and the dialogs are liquid glass, to
 [`docs/liquid-glass-spec.md`](docs/liquid-glass-spec.md): they bend the page
 behind them in Chromium, and are frosted with lit edges elsewhere. Cards are
-content, so they stay plain. `glass-page.js` and `liquid-glass.css` are copied
+content, so they stay plain. `glass-page.js`, `glass-blobs.js` and `liquid-glass.css` are copied
 from the spec unchanged; `glass.js` says what is glass here. The theme window
 has the Graphics setting: Low brings back plain frosted glass.
 
