@@ -569,6 +569,11 @@ textarea {
 }
 
 /* ── Topbar ──────────────────────────────────────────────────────────────────── */
+/* The bar sticks within the page, not within this wrapper of its own height. */
+#topbar-root {
+  display: contents;
+}
+
 .topbar {
   position: sticky;
   top: 0;

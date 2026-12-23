@@ -31,10 +31,6 @@ function requestedHosts(thirdParty) {
 // Opens the page and waits for its load event, by which time any async
 // script tag in the head has been requested.
 async function openPage(page, consoleErrors, pageInfo) {
-    if (pageInfo.file === 'display.html') {
-        // B3: display.html links /css/main.css, which doesn't exist.
-        consoleErrors.allow('B3', (error) => error.url.endsWith('/css/main.css'));
-    }
     if (pageInfo.signedInAs) {
         await signInAs(page, pageInfo.signedInAs);
     }

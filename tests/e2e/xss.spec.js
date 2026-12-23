@@ -177,8 +177,6 @@ test.describe('H3: the other dashboard views', () => {
 
 test.describe('H3: the public pages', () => {
     test('the display board shows marked-up event and queue names as text', async ({ page, api, consoleErrors }) => {
-        // B3: display.html links /css/main.css, which doesn't exist.
-        consoleErrors.allow('B3', (error) => error.url.endsWith('/css/main.css'));
         markUpEventAndQueueNames(api.database);
         await page.goto(QUEUE_A_DISPLAY);
         await expect(page.locator('.display-header h1')).toHaveText(NAME_PAYLOAD);

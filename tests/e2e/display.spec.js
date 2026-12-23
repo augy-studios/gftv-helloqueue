@@ -4,14 +4,7 @@ const { test, expect, fixtures } = require('./support/test.js');
 
 const { CODES } = fixtures;
 
-// B3: display.html links /css/main.css, which doesn't exist, so every load
-// logs a 404 for it. Remove this allowance when the link is fixed.
-function allowMissingMainCss(consoleErrors) {
-    consoleErrors.allow('B3', (error) => error.url.endsWith('/css/main.css'));
-}
-
 test('display board for queue A shows serving, waiting and missed numbers', async ({ page, consoleErrors, thirdParty }) => {
-    allowMissingMainCss(consoleErrors);
     await page.goto(`/display/${CODES.event}/${CODES.queueA}`);
 
     await expect(page.locator('#officialBar')).toBeVisible();
@@ -35,7 +28,6 @@ test('display board for queue A shows serving, waiting and missed numbers', asyn
 });
 
 test('display board shows numbers only, never attendee names (decision 1)', async ({ page, consoleErrors }) => {
-    allowMissingMainCss(consoleErrors);
     await page.goto(`/display/${CODES.event}/${CODES.queueA}`);
     await expect(page.locator('#serving-numbers .serving-number-big')).toHaveCount(2);
     const text = await page.locator('body').innerText();
@@ -45,7 +37,6 @@ test('display board shows numbers only, never attendee names (decision 1)', asyn
 });
 
 test('display board for an unknown queue says so and keeps retrying', async ({ page, consoleErrors }) => {
-    allowMissingMainCss(consoleErrors);
     // The 404 from the API is logged by the browser as a failed load.
     consoleErrors.allow('expected-404', (error) => error.url.includes('/api/display/'));
     await page.goto(`/display/${CODES.event}/NOSUCHQQ`);
